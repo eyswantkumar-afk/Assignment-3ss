@@ -1,0 +1,630 @@
+Certainly\! Combining all the fixed and new files into a single, cohesive file structure for easy copy-pasting is possible.
+
+Since you're using **Vite + React**, the standard structure expects separate files, but for a simplified, quick setup, I've merged the content, clearly marking the original file paths.
+
+Here is the entire project content in one block. You will need to **manually create these files and copy the respective content into each one** as shown below.
+
+-----
+
+````
+--- README.md ---
+# MyShop - Demo E-Commerce Portal (Vite + React)
+
+This is a single-repo professional project scaffold for a demo e-commerce portal with:
+- Navigation (Home, Products, About, Contact)
+- Registration & Login (front-end validation, localStorage)
+- Product gallery with images, filters (category + price), search
+- Wishlist, Orders, Reviews, Customer Care, Reporting (frontend/localStorage)
+- Dark mode toggle
+- Responsive layout
+
+--- Quick start ---
+1. Create the base project (Vite recommended):
+   ```bash
+   npm create vite@latest myshop -- --template react
+   cd myshop
+   npm install
+   ```
+2. Replace the existing `index.html` file.
+3. Replace the existing `src/main.jsx` file.
+4. Replace the existing `src/App.jsx` file.
+5. Create all new files in the `src/components`, `src/pages`, and `src` directories (e.g., `src/components/Header.jsx`, `src/pages/LoginRegister.jsx`, `src/index.css`).
+6. `npm run dev` to start.
+
+--- End of README.md ---
+
+--- index.html (Replace existing file) ---
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyShop Demo</title>
+  </head>
+  <body>
+    <div id="root"></div>
+        <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
+--- src/index.css (Create this file) ---
+:root{ --bg:#f6f7fb; --card:#ffffff; --muted:#6b7280; --accent:#2563eb; --text:#0f172a; --danger:#ef4444; --success:#22c55e }
+[data-theme='dark']{ --bg:#0b1220; --card:#0f172a; --muted:#9ca3af; --accent:#60a5fa; --text:#e6eef8; --danger:#f87171; --success:#4ade80 }
+*{box-sizing:border-box}
+body,html,#root{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial}
+.app-root{background:linear-gradient(180deg,var(--bg),#ffffff);min-height:100vh;color:var(--text)}
+.site-header{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:var(--card);box-shadow:0 6px 18px rgba(16,24,40,0.06);position:sticky;top:0;z-index:40}
+.brand{font-weight:800;font-size:22px;cursor:pointer}
+.nav button{background:transparent;border:none;padding:8px 12px;margin-right:6px;cursor:pointer;font-weight:600}
+.header-actions{display:flex;align-items:center;gap:12px}
+.header-actions .btn{background:var(--accent);border:none;padding:8px 10px;border-radius:8px;color:white;cursor:pointer}
+.header-actions .small{padding:6px 8px;font-size:13px}
+.container{max-width:1200px;margin:20px auto;padding:0 20px}
+.hero{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:18px}
+.hero-slide{height:220px;background-size:cover;background-position:center;border-radius:12px;display:flex;align-items:center}
+.hero-inner{background:linear-gradient(90deg,rgba(2,6,23,0.6),transparent);padding:20px;border-radius:12px;color:white;margin-left:20px}
+.cta{background:var(--accent);border:none;padding:10px 14px;border-radius:8px;color:white;margin-top:8px;cursor:pointer}
+.layout{display:flex;gap:20px}
+.sidebar{width:220px;background:var(--card);padding:14px;border-radius:12px;box-shadow:0 6px 18px rgba(16,24,40,0.04)}
+.search input{width:100%;padding:8px;border-radius:8px;border:1px solid #e6edf3}
+.cats{list-style:none;padding:0;margin:8px 0}
+.cats li{padding:8px;border-radius:8px;cursor:pointer}
+.cats li.active{background:linear-gradient(90deg,#eef2ff,#f8fbff);font-weight:700}
+.products-page{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.product-card{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(16,24,40,0.06);display:flex;flex-direction:column}
+.product-card img{height:160px;width:100%;object-fit:cover}
+.product-body{padding:12px}
+.product-body h4{margin:0 0 6px 0}
+.muted{color:var(--muted);font-size:13px;margin-bottom:6px}
+.price{font-weight:800;margin-bottom:8px}
+.actions{display:flex;gap:8px}
+.btn{background:var(--accent);color:#fff;border:none;padding:8px 10px;border-radius:8px;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid #e6edf3;color:var(--text)}
+.products-toolbar{display:flex;gap:8px;margin-bottom:12px;align-items:center}
+.products-toolbar input, .products-toolbar select{padding:8px;border-radius:8px;border:1px solid #e6edf3}
+.footer{text-align:center;padding:20px;color:var(--muted)}
+.page-title{margin-top:0}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+
+/* NEW STYLES */
+.session{position:relative}
+.profile-toggle{cursor:pointer;background:transparent!important;color:var(--text)!important;border:1px solid var(--muted)!important}
+.profile-menu{position:absolute;right:0;top:100%;margin-top:10px;background:var(--card);border-radius:8px;box-shadow:0 6px 18px rgba(16,24,40,0.1);display:flex;flex-direction:column;width:180px;z-index:50;padding:5px}
+.menu-link{width:100%;text-align:left;background:transparent;border:none;padding:10px 12px;cursor:pointer;border-radius:6px;transition:background 0.2s;color:var(--text)}
+.menu-link:hover{background:var(--bg)}
+.menu-link.danger{color:var(--danger)}
+
+.auth-form-container{max-width:400px;margin:50px auto;padding:20px;background:var(--card);border-radius:12px;box-shadow:0 6px 18px rgba(16,24,40,0.08)}
+.auth-form input{width:100%;padding:10px;margin-bottom:15px;border:1px solid #e6edf3;border-radius:8px}
+.auth-form .full-width{width:100%;padding:12px}
+.error-message{background:var(--danger);color:white;padding:10px;margin-bottom:15px;border-radius:8px;font-size:14px}
+.toggle-auth{text-align:center;margin-top:15px;font-size:14px}
+.toggle-auth .link{background:transparent;border:none;color:var(--accent);cursor:pointer;margin-left:5px;font-weight:600}
+
+.orders-table{width:100%;border-collapse:collapse;margin-top:15px;background:var(--card);border-radius:8px;overflow:hidden}
+.orders-table th, .orders-table td{padding:12px 15px;text-align:left;border-bottom:1px solid #e6edf3}
+.orders-table th{background:var(--bg);font-weight:700}
+.orders-table .status{padding:4px 8px;border-radius:12px;font-size:12px;font-weight:600}
+.orders-table .status.processing{background-color:rgba(251, 191, 36, 0.2);color:#fbbf24}
+.orders-table .status.shipped{background-color:rgba(96, 165, 250, 0.2);color:#60a5fa}
+
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.stat-card{background:var(--card);padding:20px;border-radius:12px;box-shadow:0 4px 12px rgba(16,24,40,0.05)}
+.stat-card h4{margin:0 0 5px 0;color:var(--muted);font-size:14px}
+.stat-card .stat-value{font-size:28px;font-weight:800;color:var(--accent)}
+.muted-text{font-size:13px;color:var(--muted);margin-top:20px}
+
+@media (max-width:900px){
+  .layout{flex-direction:column}
+  .sidebar{width:100%}
+  .hero-slide{height:160px}
+  .orders-table{font-size:14px}
+  .orders-table th, .orders-table td{padding:8px 10px}
+}
+--- End of src/index.css ---
+
+--- src/main.jsx (Replace existing file) ---
+import React from 'react'
+import { createRoot } from 'react-dom/client'
+import App from './App'
+import './index.css'
+
+const container = document.getElementById('root')
+if (!container) throw new Error('Root element not found')
+createRoot(container).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+)
+--- End of src/main.jsx ---
+
+--- src/pages/About.jsx (Create this file) ---
+import React from 'react'
+export default function About(){
+  return (
+    <section>
+      <h2 className="page-title">About MyShop</h2>
+      <p>This demo shows a front-end e-commerce portal built with React and localStorage persistence. Use it to learn or to prototype features.</p>
+    </section>
+  )
+}
+--- End of src/pages/About.jsx ---
+
+--- src/pages/Contact.jsx (Create this file) ---
+import React from 'react'
+export default function Contact(){
+  return (
+    <section>
+      <h2 className="page-title">Contact</h2>
+      <p>For demo support, open an issue in the GitHub repo after you upload this project.</p>
+    </section>
+  )
+}
+--- End of src/pages/Contact.jsx ---
+
+--- src/pages/CustomerCare.jsx (Create this file) ---
+import React from 'react'
+
+export default function CustomerCare(){
+  return (
+    <section>
+      <h2 className="page-title">Customer Care</h2>
+      <p>This page would contain FAQs and support contact information.</p>
+      <p>For demo purposes, please refer to the Contact page.</p>
+    </section>
+  )
+}
+--- End of src/pages/CustomerCare.jsx ---
+
+--- src/pages/Home.jsx (Create this file) ---
+import React from 'react'
+import ProductCard from '../components/ProductCard'
+
+export default function HomePage({products, onOpen, onAddWishlist}){
+  return (
+    <section>
+      <h2 className="page-title">Featured products</h2>
+      <div className="grid">
+        {products.slice(0,4).map(p=> <ProductCard key={p.id} product={p} onAddWishlist={onAddWishlist} onOrder={()=>alert('Order demo')} />)}
+      </div>
+    </section>
+  )
+}
+--- End of src/pages/Home.jsx ---
+
+--- src/pages/LoginRegister.jsx (Create this file) ---
+import React, { useState } from 'react'
+
+export default function LoginRegister({ onLogin, onRegister, onDone }) {
+  const [isLogin, setIsLogin] = useState(true)
+  const [form, setForm] = useState({ name: '', email: '', password: '' })
+  const [error, setError] = useState(null)
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value })
+    setError(null)
+  }
+
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    try {
+      if (isLogin) {
+        if (!form.email || !form.password) throw new Error('Email and Password are required')
+        onLogin({ email: form.email, password: form.password })
+        alert('Login successful!')
+      } else {
+        if (!form.name || !form.email || !form.password) throw new Error('All fields are required')
+        onRegister(form)
+        alert('Registration successful! You are now signed in.')
+      }
+      onDone() // Navigate back to home or a default page
+    } catch (err) {
+      setError(err.message)
+    }
+  }
+
+  return (
+    <section className="auth-form-container">
+      <h2 className="page-title">{isLogin ? 'Sign In' : 'Register'}</h2>
+      <form className="auth-form" onSubmit={handleSubmit}>
+        {error && <div className="error-message">{error}</div>}
+        {!isLogin && (
+          <input name="name" type="text" placeholder="Your Name" value={form.name} onChange={handleChange} required />
+        )}
+        <input name="email" type="email" placeholder="Email" value={form.email} onChange={handleChange} required />
+        <input name="password" type="password" placeholder="Password" value={form.password} onChange={handleChange} required />
+        <button type="submit" className="btn full-width">{isLogin ? 'Sign In' : 'Create Account'}</button>
+      </form>
+      <p className="toggle-auth">
+        {isLogin ? "Don't have an account?" : "Already have an account?"}
+        <button className="link" onClick={() => setIsLogin(l => !l)}>
+          {isLogin ? 'Register here' : 'Sign in here'}
+        </button>
+      </p>
+    </section>
+  )
+}
+--- End of src/pages/LoginRegister.jsx ---
+
+--- src/pages/Orders.jsx (Create this file) ---
+import React from 'react'
+
+export default function OrdersPage({ orders, products }) {
+  const getProduct = (productId) => products.find(p => p.id === productId)
+  return (
+    <section>
+      <h2 className="page-title">My Orders ({orders.length})</h2>
+      {orders.length > 0 ? (
+        <table className="orders-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Product</th>
+              <th>Price</th>
+              <th>Status</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {orders.map(o => (
+              <tr key={o.id}>
+                <td>{o.id}</td>
+                <td>{getProduct(o.productId)?.title || 'N/A'}</td>
+                <td>${o.price.toFixed(2)}</td>
+                <td><span className={`status ${o.status.toLowerCase()}`}>{o.status}</span></td>
+                <td>{new Date(o.createdAt).toLocaleDateString()}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : (
+        <div className="empty">You have no past orders.</div>
+      )}
+    </section>
+  )
+}
+--- End of src/pages/Orders.jsx ---
+
+--- src/pages/Products.jsx (Create this file) ---
+import React, {useState, useMemo} from 'react'
+import ProductCard from '../components/ProductCard'
+
+export default function ProductsPage({products, onAddWishlist, onOrder}){
+  const [q, setQ] = useState('')
+  const [cat, setCat] = useState('All')
+  const [priceMax, setPriceMax] = useState(9999)
+
+  const cats = useMemo(()=> ['All', ...Array.from(new Set(products.map(p=>p.category)))], [products])
+
+  const filtered = products.filter(p=> (cat==='All' || p.category===cat) && p.price<=priceMax && p.title.toLowerCase().includes(q.toLowerCase()))
+
+  return (
+    <section className="products-page">
+      <div className="products-toolbar">
+        <input placeholder="Search..." value={q} onChange={e=>setQ(e.target.value)} />
+        <select value={cat} onChange={e=>setCat(e.target.value)}>
+          {cats.map(c=> <option key={c} value={c}>{c}</option>)}
+        </select>
+        <label className="range">Max Price: <input type="range" min="10" max="500" value={priceMax} onChange={e=>setPriceMax(Number(e.target.value))} /></label>
+      </div>
+
+      <div className="grid">
+        {filtered.map(p=> <ProductCard key={p.id} product={p} onAddWishlist={onAddWishlist} onOrder={onOrder} />)}
+        {filtered.length===0 && <div className="empty">No products found.</div>}
+      </div>
+    </section>
+  )
+}
+--- End of src/pages/Products.jsx ---
+
+--- src/pages/Reporting.jsx (Create this file) ---
+import React, {useMemo} from 'react'
+
+export default function Reporting({orders, products}){
+  const totalSales = useMemo(()=> orders.reduce((sum, o)=> sum + o.price, 0), [orders])
+  const uniqueProductsOrdered = useMemo(()=> Array.from(new Set(orders.map(o=>o.productId))).length, [orders])
+
+  return (
+    <section>
+      <h2 className="page-title">My Reporting Dashboard</h2>
+      <div className="stats-grid">
+        <div className="stat-card">
+          <h4>Total Orders</h4>
+          <p className="stat-value">{orders.length}</p>
+        </div>
+        <div className="stat-card">
+          <h4>Total Spent</h4>
+          <p className="stat-value">${totalSales.toFixed(2)}</p>
+        </div>
+        <div className="stat-card">
+          <h4>Unique Items Ordered</h4>
+          <p className="stat-value">{uniqueProductsOrdered}</p>
+        </div>
+      </div>
+      <p className="muted-text">Note: This is a user-level report based on your local orders.</p>
+    </section>
+  )
+}
+--- End of src/pages/Reporting.jsx ---
+
+--- src/pages/Reviews.jsx (Create this file) ---
+import React from 'react'
+
+export default function ReviewsPage({ products }){
+  return (
+    <section>
+      <h2 className="page-title">My Reviews</h2>
+      <div className="empty">Reviews feature not yet fully implemented in this demo.</div>
+    </section>
+  )
+}
+--- End of src/pages/Reviews.jsx ---
+
+--- src/pages/Wishlist.jsx (Create this file) ---
+import React from 'react'
+import ProductCard from '../components/ProductCard'
+
+export default function WishlistPage({ wishlist, products, onAddWishlist, onOrder }) {
+  const productsInWishlist = products.filter(p => wishlist.some(w => w.productId === p.id))
+  return (
+    <section>
+      <h2 className="page-title">My Wishlist ({productsInWishlist.length})</h2>
+      {productsInWishlist.length > 0 ? (
+        <div className="grid">
+          {productsInWishlist.map(p => (
+            <ProductCard key={p.id} product={p} onAddWishlist={onAddWishlist} onOrder={onOrder} />
+          ))}
+        </div>
+      ) : (
+        <div className="empty">Your wishlist is empty. Start adding some products!</div>
+      )}
+    </section>
+  )
+}
+--- End of src/pages/Wishlist.jsx ---
+
+--- src/components/Header.jsx (Create this file) ---
+import React, {useState} from 'react'
+
+export default function Header({onNavigate, dark, setDark, session, logout}){
+  const [profileOpen, setProfileOpen] = useState(false)
+
+  // Profile dropdown links (new addition)
+  const profileLinks = [
+    { name: 'Wishlist', page: 'wishlist' },
+    { name: 'My Orders', page: 'orders' },
+    { name: 'My Reviews', page: 'reviews' },
+    { name: 'Reporting', page: 'reporting' },
+    { name: 'Customer Care', page: 'customercare' },
+  ]
+
+  const handleNavigate = (page) => {
+    onNavigate(page);
+    setProfileOpen(false);
+  }
+
+  return (
+    <header className="site-header">
+      <div className="brand" onClick={()=>onNavigate('home')}>MyShop</div>
+      <nav className="nav">
+        <button onClick={()=>onNavigate('home')}>Home</button>
+        <button onClick={()=>onNavigate('products')}>Products</button>
+        <button onClick={()=>onNavigate('about')}>About</button>
+        <button onClick={()=>onNavigate('contact')}>Contact</button>
+      </nav>
+      <div className="header-actions">
+        <label className="toggle">
+          <input type="checkbox" checked={dark} onChange={(e)=>setDark(e.target.checked)} />
+          <span>Dark</span>
+        </label>
+        {session ? (
+          <div className="session">
+            <button className="btn small profile-toggle" onClick={()=>setProfileOpen(o=>!o)}>Hi, {session.name}</button>
+            {profileOpen && (
+              <div className="profile-menu">
+                {profileLinks.map(link => (
+                  <button key={link.page} className="menu-link" onClick={()=>handleNavigate(link.page)}>{link.name}</button>
+                ))}
+                <button className="menu-link danger" onClick={logout}>Logout</button>
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="auth">
+            <button className="btn" onClick={()=>onNavigate('login')}>Sign in</button>
+          </div>
+        )}
+      </div>
+    </header>
+  )
+}
+--- End of src/components/Header.jsx ---
+
+--- src/components/HeroCarousel.jsx (Create this file) ---
+import React from 'react'
+
+export default function HeroCarousel(){
+  const slides = [
+    { title: 'Big Savings', subtitle: 'Up to 50% off selected items', image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=abcd' },
+    { title: 'New Arrivals', subtitle: 'Latest gadgets & wearables', image: 'https://images.unsplash.com/photo-1525186402429-8b2b4a9b9f1a?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=efgh' },
+  ]
+  return (
+    <div className="hero">
+      {slides.map((s,i)=> (
+        <div key={i} className="hero-slide" style={{backgroundImage:`url(${s.image})`}}>
+          <div className="hero-inner">
+            <h2>{s.title}</h2>
+            <p>{s.subtitle}</p>
+            <button className="cta">Shop Now</button>
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+--- End of src/components/HeroCarousel.jsx ---
+
+--- src/components/ProductCard.jsx (Create this file) ---
+import React from 'react'
+
+export default function ProductCard({product, onAddWishlist, onOrder}){
+  return (
+    <div className="product-card">
+      <img src={product.image} alt={product.title} />
+      <div className="product-body">
+        <h4>{product.title}</h4>
+        <p className="muted">{product.category}</p>
+        <div className="price">${product.price.toFixed(2)}</div>
+        <div className="actions">
+          <button className="btn" onClick={()=>onOrder(product.id)}>Buy</button>
+          <button className="btn ghost" onClick={()=>onAddWishlist(product.id)}>♡ Wishlist</button>
+        </div>
+      </div>
+    </div>
+  )
+}
+--- End of src/components/ProductCard.jsx ---
+
+--- src/components/Sidebar.jsx (Create this file) ---
+import React, {useState} from 'react'
+
+export default function Sidebar({categories, onNavigate}){
+  const [selected, setSelected] = useState('All')
+  return (
+    <aside className="sidebar">
+      <div className="search">
+        <input placeholder="Search products..." />
+      </div>
+      <h4>Categories</h4>
+      <ul className="cats">
+        <li className={selected==='All'?'active':''} onClick={()=>setSelected('All')}>All</li>
+        {categories.map(c=> <li key={c} className={selected===c?'active':''} onClick={()=>setSelected(c)}>{c}</li>)}
+      </ul>
+      <h4>Quick Links</h4>
+      <button className="link" onClick={()=>onNavigate('home')}>Home</button>
+      <button className="link" onClick={()=>onNavigate('contact')}>Contact Us</button>
+    </aside>
+  )
+}
+--- End of src/components/Sidebar.jsx ---
+
+--- src/App.jsx (Replace existing file) ---
+import React, {useEffect, useState, useMemo} from 'react'
+import Header from './components/Header'
+import HeroCarousel from './components/HeroCarousel'
+import Sidebar from './components/Sidebar'
+import ProductsPage from './pages/Products'
+import HomePage from './pages/Home'
+import About from './pages/About'
+import Contact from './pages/Contact'
+import LoginRegister from './pages/LoginRegister'
+import WishlistPage from './pages/Wishlist'
+import OrdersPage from './pages/Orders'
+import ReviewsPage from './pages/Reviews'
+import CustomerCare from './pages/CustomerCare'
+import Reporting from './pages/Reporting'
+
+// small storage util
+const storage = {
+  get(k, fallback) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback } catch (err) { return fallback } },
+  set(k,v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch (err) { /* ignore storage errors */ } }
+}
+
+const seedProducts = () => ([
+  { id: 'p1', title: 'Wireless Headphones', category: 'Audio', price: 59.99, image: 'https://images.unsplash.com/photo-1518444027268-1c2f7a6b8f1b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=5c9bc6b8c9d5c3f6f1c4f0c4c7b5d7d3', reviews: [] },
+  { id: 'p2', title: 'Smart Watch', category: 'Wearables', price: 129.00, image: 'https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=9c8f1f6f5c4e6b3a1c2d9f3e4a3b6c8d', reviews: [] },
+  { id: 'p3', title: 'Mechanical Keyboard', category: 'Accessories', price: 89.00, image: 'https://images.unsplash.com/photo-1527430253228-e93688616381?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=3d9f8e6a7b5c3e2a1f4d6b8a9c0e2b1c', reviews: [] },
+  { id: 'p4', title: 'Gaming Mouse', category: 'Accessories', price: 39.00, image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=0fc8e79b6c7a9b3f6d2b1a5e8c7d4f9a', reviews: [] },
+  { id: 'p5', title: 'Bluetooth Speaker', category: 'Audio', price: 45.00, image: 'https://images.unsplash.com/photo-1518444027268-1c2f7a6b8f1b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=5c9bc6b8c9d5c3f6f1c4f0c4c7b5d7d3', reviews: [] },
+])
+
+export default function App(){
+  const [dark, setDark] = useState(storage.get('dark', false))
+  const [page, setPage] = useState('home')
+  const [products, setProducts] = useState(storage.get('products', seedProducts()))
+  const [users, setUsers] = useState(storage.get('users', []))
+  const [session, setSession] = useState(storage.get('session', null))
+  const [wishlist, setWishlist] = useState(storage.get('wishlist', []))
+  const [orders, setOrders] = useState(storage.get('orders', []))
+
+  useEffect(()=> storage.set('dark', dark), [dark])
+  useEffect(()=> storage.set('products', products), [products])
+  useEffect(()=> storage.set('users', users), [users])
+  useEffect(()=> storage.set('session', session), [session])
+  useEffect(()=> storage.set('wishlist', wishlist), [wishlist])
+  useEffect(()=> storage.set('orders', orders), [orders])
+
+  useEffect(()=>{
+    // safely set attribute (guards for non-browser environments)
+    if (typeof document !== 'undefined' && document.documentElement) {
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light')
+    }
+  }, [dark])
+
+  const categories = useMemo(()=> Array.from(new Set(products.map(p=>p.category))), [products])
+
+  // basic auth helpers (front-end demo only)
+  const register = ({name,email,password}) => {
+    if(users.find(u=>u.email===email)) throw new Error('Email already used')
+    const u = { id: 'u'+Date.now(), name, email, password }
+    setUsers(prev=>[...prev,u])
+    return u
+  }
+  const login = ({email,password}) => {
+    const u = users.find(x=>x.email===email && x.password===password)
+    if(!u) throw new Error('Invalid credentials')
+    setSession({ id: u.id, name: u.name, email: u.email })
+    return u
+  }
+  const logout = ()=> setSession(null)
+
+  const addToWishlist = (productId)=>{
+    if(!session) return setPage('login') // FIX: Redirect to login if not signed in
+    if(wishlist.find(w=>w.user===session.id && w.productId===productId)) return
+    setWishlist(prev=>[{id:'w'+Date.now(),user:session.id,productId},...prev])
+  }
+  const placeOrder = (productId)=>{
+    if(!session) return setPage('login') // FIX: Redirect to login if not signed in
+    const p = products.find(x=>x.id===productId)
+    if(!p) return
+    const o = { id:'o'+Date.now(), user:session.id, productId, price: p.price, status:'Processing', createdAt: Date.now() }
+    setOrders(prev=>[o,...prev])
+    alert(`Order ${o.id} placed!`) // Added alert for feedback
+  }
+
+  const userWishlist = useMemo(()=> wishlist.filter(w=>session && w.user===session.id), [wishlist, session])
+  const userOrders = useMemo(()=> orders.filter(o=>session && o.user===session.id), [orders, session])
+
+  return (
+    <div className="app-root">
+      <Header onNavigate={setPage} dark={dark} setDark={setDark} session={session} logout={logout}/>
+      <main className="container">
+        {page==='home' && <>
+          <HeroCarousel />
+          <HomePage products={products} onOpen={()=>setPage('products')} onAddWishlist={addToWishlist} />
+        </>}
+
+        {page==='products' && <div className="layout">
+          <Sidebar categories={categories} onNavigate={setPage} />
+          <ProductsPage products={products} onAddWishlist={addToWishlist} onOrder={placeOrder} />
+        </div>}
+
+        {page==='login' && <LoginRegister onLogin={login} onRegister={register} onDone={()=>setPage('home')} />}
+
+        {page==='wishlist' && <WishlistPage wishlist={userWishlist} products={products} onAddWishlist={addToWishlist} onOrder={placeOrder} />}
+        {page==='orders' && <OrdersPage orders={userOrders} products={products} />}
+        {page==='reviews' && <ReviewsPage products={products} />}
+        {page==='customercare' && <CustomerCare />}
+        {page==='reporting' && <Reporting orders={userOrders} products={products} />}
+
+        {page==='about' && <About />}
+        {page==='contact' && <Contact />}
+
+      </main>
+      <footer className="footer">MyShop • Demo portal • data in localStorage • Vite + React</footer>
+    </div>
+  )
+}
+--- End of src/App.jsx ---
+````
